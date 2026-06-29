@@ -1,0 +1,132 @@
+.ambient-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  background-image: var(--bg-gradient);
+  pointer-events: none;
+}
+
+/* Premium radial glowing background orbs */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.glow-orb-1 {
+  top: -10%;
+  left: 10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(234, 179, 8, 0.4) 0%, rgba(0, 0, 0, 0) 70%);
+  animation: orbDrift1 25s infinite alternate ease-in-out;
+}
+
+.glow-orb-2 {
+  bottom: -5%;
+  right: 15%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.3) 0%, rgba(0, 0, 0, 0) 70%);
+  animation: orbDrift2 30s infinite alternate ease-in-out;
+}
+
+.glow-orb-3 {
+  top: 40%;
+  left: 45%;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+  animation: orbDrift3 20s infinite alternate ease-in-out;
+}
+
+/* Floating icons wrapper styling */
+.floating-elements-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.floating-icon-wrapper {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  will-change: transform;
+  animation: floatVertical 15s infinite ease-in-out;
+}
+
+.floating-icon {
+  color: var(--primary-accent);
+  opacity: 0.2;
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.4));
+  transition: opacity 0.5s ease, color 0.5s ease, transform 0.5s ease;
+}
+
+/* Interactive highlight if hovered/selected (though background has pointer-events: none, standard class is defined) */
+.floating-icon-wrapper:hover .floating-icon {
+  opacity: 0.5;
+  color: var(--secondary-accent);
+  transform: scale(1.1);
+}
+
+/* Animations */
+@keyframes orbDrift1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(100px, 80px) scale(1.2);
+  }
+}
+
+@keyframes orbDrift2 {
+  0% {
+    transform: translate(0, 0) scale(1.1);
+  }
+  100% {
+    transform: translate(-120px, -90px) scale(0.9);
+  }
+}
+
+@keyframes orbDrift3 {
+  0% {
+    transform: translate(0, 0) scale(0.9);
+  }
+  100% {
+    transform: translate(80px, -60px) scale(1.2);
+  }
+}
+
+@keyframes floatVertical {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-25px) rotate(15deg);
+  }
+}
+
+/* Alternate floating vector for variation */
+.floating-icon-wrapper:nth-child(even) {
+  animation: floatVerticalAlt 18s infinite ease-in-out;
+}
+
+@keyframes floatVerticalAlt {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-35px) rotate(-18deg);
+  }
+}
